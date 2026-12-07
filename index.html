@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаурма №1 — вкус, который рядом</title>
+<meta name="description" content="Свежая шаурма, сочное мясо и фирменные соусы. Закажите онлайн!">
+<style>
+:root{--bg:#10100e;--panel:#1b1b17;--cream:#f7f0df;--muted:#b9b19f;--orange:#ff8a24;--lime:#d8f36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#10100eeF;border-bottom:1px solid #ffffff16;backdrop-filter:blur(12px)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:21px;letter-spacing:-.7px}.brand span{color:var(--orange)}.links{display:flex;gap:28px;color:var(--muted);font-size:14px}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#17120c;padding:14px 21px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.outline{background:transparent;color:var(--cream);border:1px solid #ffffff38}
+.hero{padding:76px 0 64px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(44px,7vw,82px);line-height:.96;letter-spacing:-4px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--orange)}.hero p{color:var(--muted);font-size:17px;line-height:1.65;max-width:480px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-art{min-height:390px;border-radius:32px;background:linear-gradient(0deg,#0007,#0000),url('https://deliveryhero.io') center/cover;display:grid;place-items:center;position:relative;box-shadow:0 25px 80px #ff8a2420}.hero-art:before,.hero-art:after{display:none}
+.stamp{position:absolute;bottom:25px;left:25px;background:var(--lime);color:#15170c;padding:13px 17px;border-radius:14px;font-weight:900;transform:rotate(-5deg)}
+section{padding:65px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(30px,4vw,48px);letter-spacing:-2px;margin:8px 0 0}.section-head p{color:var(--muted);max-width:340px;line-height:1.5;margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.item{background:var(--panel);border:1px solid #ffffff12;border-radius:22px;padding:18px;display:flex;flex-direction:column;min-height:310px}.food{height:170px;border-radius:16px;margin-bottom:18px;overflow:hidden;background:#30251d}.food img{width:100%;height:100%;object-fit:cover;display:block}.item h3{margin:0 0 7px;font-size:21px}.item p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}.item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.price{font-size:21px;font-weight:900}.add{background:var(--lime);border:0;border-radius:50%;width:42px;height:42px;font-size:23px;font-weight:800;cursor:pointer;color:#15170c}
+.promo{background:var(--orange);color:#1c140d;border-radius:28px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.promo h2{font-size:clamp(28px,4vw,44px);letter-spacing:-2px;margin:0 0 8px}.promo p{margin:0;opacity:.8}.promo .btn{background:#17130f;color:white}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.about-card{background:var(--panel);border-radius:26px;padding:30px;border:1px solid #ffffff12}.about-card h3{font-size:27px;margin:0 0 12px}.about-card p{color:var(--muted);line-height:1.7}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{background:#24231c;border-radius:18px;padding:20px}.fact strong{display:block;color:var(--lime);font-size:30px}.fact span{font-size:13px;color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-box{background:var(--panel);border:1px solid #ffffff12;border-radius:24px;padding:28px}.contact-box h3{margin:0 0 18px;font-size:24px}.contact-line{padding:13px 0;border-bottom:1px solid #ffffff14;color:var(--muted)}.contact-line b{color:var(--cream);display:block;margin-bottom:5px}.map-placeholder{min-height:250px;border-radius:18px;background:linear-gradient(135deg,#293126,#182019);display:grid;place-items:center;text-align:center;color:var(--lime);font-weight:800;padding:20px}
+footer{padding:28px 0;border-top:1px solid #ffffff18;color:var(--muted);font-size:13px}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.cart{position:fixed;right:20px;bottom:20px;z-index:8;box-shadow:0 10px 35px #0008}.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#f7f0df;color:#16140f;padding:13px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:#1b1b17;border:1px solid #ffffff24;border-radius:24px;padding:24px;box-shadow:0 25px 90px #000b}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.modal-head h2{margin:0;font-size:28px}.close{border:0;background:#333329;color:#fff;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff18}.cart-row strong{display:block}.cart-row small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{width:30px;height:30px;border:0;border-radius:50%;background:var(--lime);font-weight:900;cursor:pointer}.remove{background:none;border:0;color:#ff9b72;cursor:pointer;font-size:13px}
+.cart-empty{padding:26px 8px;text-align:center;color:var(--muted)}.total-line{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding:18px 0}
+.checkout-form{display:grid;gap:11px;margin-top:8px}.checkout-form input,.checkout-form select,.checkout-form textarea{width:100%;padding:13px 14px;border:1px solid #ffffff25;border-radius:12px;background:#11110f;color:var(--cream);font:inherit}.checkout-form label{font-size:13px;color:var(--muted)}.checkout-form .btn{width:100%;margin-top:5px}.modal-note{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:760px){.links{display:none}.hero{padding-top:48px}.hero-grid,.about-grid,.contact{grid-template-columns:1fr}.hero-art{min-height:300px}.menu-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.promo{grid-template-columns:1fr;padding:28px}.hero h1{letter-spacing:-2px}.cart{right:12px;bottom:12px}}
+@media(max-width:520px){.modal{padding:18px}.cart-row{grid-template-columns:1fr auto}.cart-row .row-price{grid-column:1/-1}.qty{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">ШАУРМА<span>№1</span></a>
+  <nav class="links"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#menu">Выбрать шаурму</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Горячая. Сочная. Твоя.</div><h1>ТВОЯ ЛЮБИМАЯ<br><em>ШАУРМА</em></h1>
+  <p>Готовим при тебе: сочное мясо, свежие овощи, хрустящий лаваш и фирменный соус. Просто хороший вкус — без лишнего.</p>
+  <div class="actions"><a class="btn" href="#menu">Смотреть меню</a><a class="btn outline" href="#contacts">Где нас найти</a></div></div>
+  <div class="hero-art"><div class="stamp">СДЕЛАНО С ЛЮБОВЬЮ</div></div>
+</div></section>
+<section id="menu"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Выбирай своё</div><h2>ХИТЫ МЕНЮ</h2></div><p>Выбирай любимый вкус: классическая, сырная или с пикантной остринкой. Каждую шаурму готовим после заказа.</p></div>
+  <div class="menu-grid">
+    <article class="item"><div class="food"><img src="https://deliveryhero.io" alt="Классическая шаурма с курицей" loading="lazy"></div><h3>Классическая</h3><p>Курица, свежие овощи, фирменный чесночный соус.</p><div class="item-bottom"><span class="price">350 ₽</span><button class="add" data-name="Классическая" aria-label="Добавить классическую">+</button></div></article>
+    <article class="item"><div class="food"><img src="https://smt.bz" alt="Шаурма с сыром и овощами" loading="lazy"></div><h3>Сырная</h3><p>Курица, много сыра, салат и нежный сливочный соус.</p><div class="item-bottom"><span class="price">420 ₽</span><button class="add" data-name="Сырная" aria-label="Добавить сырную">+</button></div></article>
+    <article class="item"><div class="food"><img src="https://deliveryhero.io" alt="Острая шаурма" loading="lazy"></div><h3>Острая</h3><p>Сочная курица, овощи и пикантный фирменный соус.</p><div class="item-bottom"><span class="price">390 ₽</span><button class="add" data-name="Острая" aria-label="Добавить острую">+</button></div></article>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="promo"><div><h2>ГОЛОДНЫЙ? МЫ УЖЕ ГОТОВИМ.</h2><p>Добавь любимую шаурму в заказ и забери её горячей.</p></div><a class="btn" href="#contacts">Заказать</a></div></div></section>
+<section id="about"><div class="wrap about-grid">
+  <div><div class="eyebrow">Наш подход</div><h2 style="font-size:clamp(32px,5vw,54px);letter-spacing:-2px;margin:10px 0">ПРОСТЫЕ ИНГРЕДИЕНТЫ. БОЛЬШОЙ ВКУС.</h2><p style="color:var(--muted);line-height:1.7">Мы верим, что отличная шаурма начинается со свежих продуктов, щедрой начинки и правильного баланса соуса. Каждый заказ готовим после оформления.</p></div>
+  <div class="about-card"><h3>Почему к нам возвращаются?</h3><p>Свежие ингредиенты каждый день, приготовление на заказ и порции, после которых точно не останешься голодным.</p><div class="facts"><div class="fact"><strong>100%</strong><span>Свежие продукты</span></div><div class="fact"><strong>0%</strong><span>Скучных вкусов</span></div></div></div>
+</div></section>
+<section id="contacts"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Заходи в гости</div><h2>МЫ РЯДОМ</h2></div><p>Хабаровск, Россия · Заказы по телефону и через WhatsApp.</p></div>
+  <div class="contact"><div class="contact-box"><h3>Контакты</h3><div class="contact-line"><b>Адрес</b><span>г. Хабаровск, Россия</span></div><div class="contact-line"><b>Время работы</b><span>Ежедневно — уточняйте по телефону</span></div><div class="contact-line"><b>Телефон / WhatsApp</b><span>+7 (914) 156-73-52</span></div><div style="margin-top:20px"><a class="btn" href="tel:+79141567352">Позвонить</a></div></div><div class="map-placeholder">📍<br>Хабаровск, Россия<br><small style="font-weight:400;color:#d4d8c6">Будем рады видеть вас!</small></div></div>
+</div></section>
+</main>
+<footer><div class="wrap footer"><span>© 2026 Шаурма №1 · Хабаровск</span><span>Свежо. Сочно. С душой.</span></div></footer>
+<button class="btn cart" id="cart">Корзина: <span id="count">0</span></button>
+<div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="cartTitle">Ваша корзина</h2><button class="close" id="closeCart" aria-label="Закрыть">×</button></div>
+    <div id="cartItems"></div>
+    <div class="total-line"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+    <form class="checkout-form" id="checkoutForm">
+      <label>Ваше имя<input id="customerName" name="name" placeholder="Как к вам обращаться" required></label>
+      <label>Способ получения<select id="orderType"><option value="Самовывоз">Самовывоз</option><option value="Доставка">Доставка</option></select></label>
+      <label id="addressLabel" style="display:none">Адрес доставки<input id="deliveryAddress" placeholder="Улица, дом, квартира"></label>
+      <label>Комментарий к заказу<textarea id="orderComment" rows="2" placeholder="Например, без лука"></textarea></label>
+      <button class="btn" type="submit">Оформить заказ в WhatsApp</button>
+      <div class="modal-note">После нажатия откроется WhatsApp с готовым заказом. Проверьте сообщение и отправьте его нам.</div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast">Добавлено в корзину!</div>
+<script>
+const products = [
+  {name:'Классическая',price:350},
+  {name:'Сырная',price:420},
+  {name:'Острая',price:390}
+];
+const cart = {};
+const countEl=document.getElementById('count');
+const toast=document.getElementById('toast');
+const modal=document.getElementById('cartModal');
+const itemsEl=document.getElementById('cartItems');
+const totalEl=document.getElementById('cartTotal');
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1700)}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return products.reduce((sum,p)=>sum+(cart[p.name]||0)*p.price,0)}
+function renderCart(){
+  const count=cartCount();countEl.textContent=count;
+  const chosen=products.filter(p=>cart[p.name]);
+  if(!chosen.length){itemsEl.innerHTML='<div class="cart-empty">Корзина пока пустая.<br>Добавьте что-нибудь вкусное из меню 🌯</div>';}
+  else {itemsEl.innerHTML=chosen.map(p=>`<div class="cart-row">
+    <div><strong>${p.name}</strong><small>${money(p.price)} за шт.</small></div>
+    <div class="qty"><button type="button" data-action="minus" data-name="${p.name}">−</button><b>${cart[p.name]}</b><button type="button" data-action="plus" data-name="${p.name}">+</button></div>
+    <div class="row-price"><b>${money(p.price*cart[p.name])}</b><br><button class="remove" type="button" data-action="remove" data-name="${p.name}">Удалить</button></div>
+  </div>`).join('');}
+  totalEl.textContent=money(cartTotal());
+}
+document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+  const name=button.dataset.name;cart[name]=(cart[name]||0)+1;renderCart();showToast(name+' добавлена в корзину');
+}));
+document.getElementById('cart').addEventListener('click',()=>{renderCart();modal.classList.add('open')});
+document.getElementById('closeCart').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+itemsEl.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-action]');if(!b)return;
+  const name=b.dataset.name,action=b.dataset.action;
+  if(action==='plus')cart[name]=(cart[name]||0)+1;
+  if(action==='minus'){cart[name]=Math.max(0,(cart[name]||0)-1);if(!cart[name])delete cart[name];}
+  if(action==='remove')delete cart[name];
+  renderCart();
+});
+const orderType=document.getElementById('orderType');
+orderType.addEventListener('change',()=>{document.getElementById('addressLabel').style.display=orderType.value==='Доставка'?'block':'none';document.getElementById('deliveryAddress').required=orderType.value==='Доставка'});
+document.getElementById('checkoutForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!cartCount()){showToast('Сначала добавьте товары в корзину');return;}
+  const name=document.getElementById('customerName').value.trim();
+  const type=orderType.value;
+  const address=document.getElementById('deliveryAddress').value.trim();
+  if(type==='Доставка'&&!address){document.getElementById('deliveryAddress').focus();return;}
+  const lines=products.filter(p=>cart[p.name]).map(p=>`${p.name} × ${cart[p.name]} — ${money(p.price*cart[p.name])}`);
+  const comment=document.getElementById('orderComment').value.trim();
+  const message=['Здравствуйте! Хочу оформить заказ:','',...lines,'',`Итого: ${money(cartTotal())}`,`Имя: ${name}`,`Получение: ${type}`,...(type==='Доставка'?[`Адрес: ${address}`]:[]),...(comment?[`Комментарий: ${comment}`]:[])].join('\n');
+  window.open('https://wa.me');
+});
+renderCart();
+</script>
+</body>
+</html>
